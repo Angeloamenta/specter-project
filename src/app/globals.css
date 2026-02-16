@@ -1,26 +1,102 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Dora-inspired Dark Theme Palette */
+  --background: #020014;
+  --foreground: #ffffff;
+
+  --primary: #B026FF;
+  --primary-glow: rgba(176, 38, 255, 0.5);
+
+  --secondary: #00F0FF;
+  --secondary-glow: rgba(0, 240, 255, 0.5);
+
+  --accent: #FF26B9;
+
+  --card-bg: rgba(255, 255, 255, 0.03);
+  --card-border: rgba(255, 255, 255, 0.1);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --color-card-bg: var(--card-bg);
+  --color-card-border: var(--card-border);
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  /* Custom Animations */
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+
+  @keyframes float {
+
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+
+    50% {
+      transform: translateY(-20px);
+    }
   }
 }
 
 body {
-  background: var(--background);
+  background: #000000;
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), sans-serif;
+  overflow-x: hidden;
+  background-image:
+    radial-gradient(circle at 50% 0%, #1a1a40 0%, #000000 60%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+}
+
+::selection {
+  background: #FF5757;
+  color: white;
+}
+
+/* Planet Glow Effect */
+.planet-glow {
+  background: radial-gradient(circle at center, rgba(62, 100, 255, 0.15) 0%, rgba(0, 0, 0, 0) 70%);
+  filter: blur(80px);
+}
+
+/* Button Gradient from Image */
+.btn-primary-gradient {
+  background: linear-gradient(180deg, #3E64FF 0%, #000000 100%);
+  border: 1px solid rgba(62, 100, 255, 0.5);
+}
+
+/* Utilities for glowing text */
+.text-glow {
+  text-shadow: 0 0 20px var(--primary-glow);
+}
+
+.text-glow-cyan {
+  text-shadow: 0 0 20px var(--secondary-glow);
+}
+
+/* Glass card utility */
+.glass-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--card-border);
+}
+
+/* Hide Scrollbar Utilities */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  /* IE and Edge */
+  scrollbar-width: none;
+  /* Firefox */
 }
